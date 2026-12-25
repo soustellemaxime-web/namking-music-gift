@@ -45,6 +45,9 @@ const playlists = {
 const title=document.getElementById('playlist-title'), desc=document.getElementById('playlist-description'), player=document.getElementById('player');
 function showMood(key){const p=playlists[key];title.textContent=p.title;desc.textContent=p.description;document.querySelectorAll('.mood').forEach(b=>b.classList.toggle('active',b.dataset.mood===key));if(p.url){const id=p.url.match(/playlist\/([a-zA-Z0-9]+)/)?.[1];if(id){const spotifyUrl=`https://open.spotify.com/playlist/${id}`;player.innerHTML=`<iframe class="spotify-frame" title="Spotify playlist" src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0" height="190" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="spotify-open-link" href="${spotifyUrl}" target="_blank" rel="noopener noreferrer">เปิดเพลย์ลิสต์นี้ใน Spotify ↗</a>`;return;}}player.innerHTML='<div class="spotify-icon">♫</div><strong>เพลย์ลิสต์ Spotify ของเธอจะอยู่ตรงนี้</strong><small>เพิ่มลิงก์เพลย์ลิสต์ Spotify สำหรับอารมณ์นี้ในส่วน playlists ของไฟล์ HTML</small>';}
 document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>showMood(b.dataset.mood)));
+
+// Load the default Happy playlist automatically when the page opens.
+showMood('sunny');
 </script>
 </body>
 </html>
